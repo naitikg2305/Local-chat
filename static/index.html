@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div id="app">
+
+  <aside id="sidebar">
+    <div class="side-head">
+      <button id="new-chat" class="primary">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        New chat
+      </button>
+    </div>
+    <div id="chat-list"></div>
+    <div class="side-foot">
+      <button id="open-memory" class="ghost">
+        <svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M5 16h14"/></svg>
+        Memory <span id="mem-count" class="pill">0</span>
+      </button>
+      <button id="open-settings" class="ghost">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+        Settings
+      </button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <header id="topbar">
+      <div class="title-wrap">
+        <input id="chat-title" placeholder="New chat" spellcheck="false">
+      </div>
+      <div class="top-right">
+        <select id="model-select" title="Model"></select>
+        <button id="delete-chat" class="icon danger" title="Delete chat">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="messages">
+      <div id="empty">
+        <h1>Local chat</h1>
+        <p id="empty-sub">Pick a model and start typing. Everything stays on this machine.</p>
+      </div>
+    </div>
+
+    <div id="composer">
+      <div class="composer-inner">
+        <textarea id="input" rows="1" placeholder="Message…  (Enter to send, Shift+Enter for newline)"></textarea>
+        <button id="send" class="primary icon" title="Send">
+          <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </button>
+        <button id="stop" class="icon danger hidden" title="Stop">
+          <svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10"/></svg>
+        </button>
+      </div>
+      <div id="hint"></div>
+    </div>
+  </main>
+</div>
+
+<!-- memory drawer -->
+<div id="memory-panel" class="drawer hidden">
+  <div class="drawer-head">
+    <h2>Memory</h2>
+    <button class="icon ghost close-drawer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <p class="muted">Facts injected into the system prompt of every chat. One per line.</p>
+  <textarea id="memory-text" placeholder="Has an RTX 3060 with 6 GB VRAM&#10;Prefers concise answers"></textarea>
+  <div class="drawer-foot">
+    <button id="save-memory" class="primary">Save</button>
+    <span id="memory-status" class="muted"></span>
+  </div>
+</div>
+
+<!-- settings drawer -->
+<div id="settings-panel" class="drawer hidden">
+  <div class="drawer-head">
+    <h2>Settings</h2>
+    <button class="icon ghost close-drawer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <label>Default model<select id="set-model"></select></label>
+  <label>System prompt<textarea id="set-system" rows="4"></textarea></label>
+  <label>Temperature <span id="temp-val" class="muted"></span>
+    <input id="set-temp" type="range" min="0" max="1.5" step="0.05">
+  </label>
+  <label>Context window
+    <select id="set-ctx">
+      <option value="2048">2048</option>
+      <option value="4096">4096</option>
+      <option value="8192">8192 — good default on 6 GB</option>
+      <option value="16384">16384 — may spill to CPU</option>
+    </select>
+  </label>
+  <div class="drawer-foot">
+    <button id="save-settings" class="primary">Save</button>
+    <span id="settings-status" class="muted"></span>
+  </div>
+</div>
+
+<div id="scrim" class="hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

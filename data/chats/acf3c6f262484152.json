@@ -1,0 +1,20 @@
+{
+  "id": "acf3c6f262484152",
+  "title": "What GPU do I have and how much VRAM? One senten…",
+  "model": "qwen3:4b",
+  "system": null,
+  "created": 1786505521.347619,
+  "updated": 1786505683.7641206,
+  "messages": [
+    {
+      "role": "user",
+      "content": "What GPU do I have and how much VRAM? One sentence.",
+      "ts": 1786505533.6827173
+    },
+    {
+      "role": "assistant",
+      "content": "You have an NVIDIA RTX 3060 with 6 GB VRAM.",
+      "ts": 1786505683.764118
+    }
+  ]
+}
