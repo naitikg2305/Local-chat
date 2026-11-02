@@ -4,6 +4,13 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 PORT="${1:-8080}"
+PYTHON=".venv/bin/python"
+export OLLAMA_MODELS="/home/naitikg/code/models"
+
+if [[ ! -x "$PYTHON" ]]; then
+  echo "virtual environment missing — run: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt" >&2
+  exit 1
+fi
 
 if ! curl -sf http://127.0.0.1:11434/api/version >/dev/null 2>&1; then
   echo "starting ollama serve..."
@@ -20,4 +27,4 @@ if ! curl -sf http://127.0.0.1:11434/api/version >/dev/null 2>&1; then
 fi
 
 echo "ollama: $(curl -s http://127.0.0.1:11434/api/version)"
-exec python3 server.py --port "$PORT"
+exec "$PYTHON" server.py --port "$PORT"

@@ -45,7 +45,7 @@
     <div id="messages">
       <div id="empty">
         <h1>Local chat</h1>
-        <p id="empty-sub">Pick a model and start typing. Everything stays on this machine.</p>
+        <p id="empty-sub">Inference is local. Web search is optional and sends the query online.</p>
       </div>
     </div>
 
@@ -59,6 +59,12 @@
           <svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10"/></svg>
         </button>
       </div>
+      <div class="composer-options">
+        <label title="Search DuckDuckGo, read accessible result pages, and give them to the local model">
+          <input id="web-search" type="checkbox"> Web search
+        </label>
+        <span id="web-note">off — model knowledge only</span>
+      </div>
       <div id="hint"></div>
     </div>
   </main>
@@ -71,7 +77,7 @@
     <button class="icon ghost close-drawer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <p class="muted">Facts injected into the system prompt of every chat. One per line.</p>
-  <textarea id="memory-text" placeholder="Has an RTX 3060 with 6 GB VRAM&#10;Prefers concise answers"></textarea>
+  <textarea id="memory-text" placeholder="Has an RTX 5070 Ti with 12 GB VRAM&#10;Prefers thorough answers"></textarea>
   <div class="drawer-foot">
     <button id="save-memory" class="primary">Save</button>
     <span id="memory-status" class="muted"></span>
@@ -93,7 +99,7 @@
     <select id="set-ctx">
       <option value="2048">2048</option>
       <option value="4096">4096</option>
-      <option value="8192">8192 — good default on 6 GB</option>
+      <option value="8192">8192 — current default</option>
       <option value="16384">16384 — may spill to CPU</option>
     </select>
   </label>

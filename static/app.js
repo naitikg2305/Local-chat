@@ -121,7 +121,7 @@ function render() {
   const msgs = state.current?.messages || [];
   if (!msgs.length) {
     const e = el("div"); e.id = "empty";
-    e.innerHTML = `<h1>Local chat</h1><p class="muted">Model runs on your 3060. Nothing leaves the machine.</p>`;
+    e.innerHTML = `<h1>Local chat</h1><p class="muted">Model inference runs on your RTX 5070 Ti. Web search is optional.</p>`;
     box.append(e);
     return;
   }
@@ -198,7 +198,11 @@ async function send() {
     const r = await fetch(`/api/chats/${state.current.id}/messages`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content: text, model: $("#model-select").value || undefined }),
+      body: JSON.stringify({
+        content: text,
+        model: $("#model-select").value || undefined,
+        web: $("#web-search").checked,
+      }),
       signal: state.abort.signal,
     });
     const reader = r.body.getReader();
@@ -218,6 +222,7 @@ async function send() {
         if (!line) continue;
         let obj; try { obj = JSON.parse(line); } catch { continue; }
         if (obj.error) { showError(obj.error); continue; }
+        if (obj.notice) { $("#hint").textContent = obj.notice; }
         if (obj.thinking) {
           thoughts += obj.thinking;
           if (!details) {
@@ -386,6 +391,11 @@ function init() {
   $("#save-memory").onclick = saveMemory;
   $("#save-settings").onclick = saveSettings;
   $("#set-temp").addEventListener("input", (e) => ($("#temp-val").textContent = e.target.value));
+  $("#web-search").addEventListener("change", (e) => {
+    $("#web-note").textContent = e.target.checked
+      ? "on — query and selected page requests use the internet"
+      : "off — model knowledge only";
+  });
   document.querySelectorAll(".close-drawer").forEach((b) => (b.onclick = closeDrawers));
   $("#scrim").onclick = closeDrawers;
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawers(); });

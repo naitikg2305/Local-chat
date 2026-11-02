@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+data/chats/
+data/settings.json
+data/memory.json
